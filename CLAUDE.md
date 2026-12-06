@@ -34,7 +34,7 @@ estadísticas, paradojas y mitos desmentidos con números. Mascota: "Dato", la b
 8. Montaje final:
    `ffmpeg -i /tmp/v/video_only.mp4 -i /tmp/v/narracion.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -shortest -movflags +faststart videos/AAAA-MM-DD-slug.mp4`
 9. Revisar un par de fotogramas del vídeo final. Commit y push a `main`.
-10. Enlace directo: `https://raw.githubusercontent.com/kevinjjql-cell/videos/main/videos/AAAA-MM-DD-slug.mp4`
+10. Enlace directo: `https://raw.githubusercontent.com/kevinjjql-cell/VIDEOS/main/videos/AAAA-MM-DD-slug.mp4`
     (comprobar con `curl -sI` que devuelve 200 antes de usarlo).
 11. Buffer (organización "My organization"): una publicación por canal, `schedulingType: automatic`,
     `mode: customScheduled`, a las 19:30 hora de Madrid del mismo día.
