@@ -18,7 +18,19 @@ estadísticas, paradojas y mitos desmentidos con números. Mascota: "Dato", la b
   (character_limit - character_count). Si no llega, no publicar y avisar.
 - **Números en el guion escritos con letras** ("veintitrés", "cincuenta por ciento") para que la voz los lea bien.
 
-## Pasos para un vídeo nuevo
+## Forma rápida (recomendada): motor de plantillas
+`motor/video.py` contiene toda la estética y plantillas de escena: `hook`, `intuition`, `bignum`,
+`bars`, `cards`, `chips`, `cta` (ver docstrings). Un vídeo es un archivo corto `scripts/AAAA-MM-DD-slug.py`
+con `NARR` (un texto por escena) y `SCENES` (plantillas o funciones propias `f(c, t, tk)`).
+Ejemplos: cualquiera de `scripts/2026-12-07-*.py`.
+- Fotogramas de prueba: `python3 motor/video.py scripts/X.py stills /tmp/v` → mirar `/tmp/v/sheet.png`.
+- Ojo: la fuente de títulos (Archivo Black) no tiene superíndices (⁴⁷); usarlos solo en textos
+  de Montserrat (pies de fuente, tarjetas) o dibujarlos aparte como en `scripts/2026-12-07-baraja.py`.
+- Producción completa (voz + tiempos + render + montaje en `videos/`):
+  `ELEVENLABS_API_KEY=... bash motor/producir.sh scripts/X.py`
+Luego seguir desde el paso 9.
+
+## Pasos para un vídeo nuevo (forma manual)
 1. Elegir tema (paradojas, probabilidades cotidianas, promedios engañosos, mitos con números,
    sesgo de supervivencia, falacia del jugador, Simpson, Monty Hall, falsos positivos, etc.).
 2. Verificar los datos (búsqueda web + cálculo en código cuando aplique).

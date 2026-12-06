@@ -6,9 +6,12 @@ import json, os, subprocess, sys, importlib.util
 VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"  # Liam (voz de serie, permitida en el plan gratis)
 script, outdir = sys.argv[1], sys.argv[2]
 key = os.environ["ELEVENLABS_API_KEY"]
-spec = importlib.util.spec_from_file_location("v", script)
-mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-N = mod.NARR
+import ast
+N = None
+for node in ast.parse(open(script, encoding="utf-8").read()).body:
+    if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "NARR" for t in node.targets):
+        N = ast.literal_eval(node.value)
+assert N, "No se encontró NARR en el script"
 os.makedirs(outdir, exist_ok=True)
 for i, t in enumerate(N):
     body = {"text": t, "model_id": "eleven_multilingual_v2", "language_code": "es",
